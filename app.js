@@ -39,9 +39,7 @@ const sessionOptions = session({
       httpOnly: true,
      }
     });
-
-    
-
+        
      app.use(sessionOptions);
      app.use(flash());
      app.use(passport.initialize());
@@ -73,9 +71,7 @@ async function main() {
   await mongoose.connect(dbUrl);
 };
 
-app.get("/" ,(req,res)=>{
-  res.redirect("/listings");
-});
+
 
 app.set("view engine" ,"ejs");
 app.set("views" , path.join(__dirname,"views"));
@@ -98,6 +94,10 @@ app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong" } = err;
   res.status(statusCode).render("error.ejs" , {message});
   // res.status(statusCode).send(message);
+});
+
+app.get("/" ,(req,res)=>{
+  res.redirect("/listings");
 });
 
 app.listen(8080 ,(req,res)=>{
